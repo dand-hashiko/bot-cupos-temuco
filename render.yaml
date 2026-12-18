@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: bot-cupos-temuco
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node src/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TZ
+        value: America/Santiago
+      - key: BOT_MODE
+        value: live
+      - key: BOT_ENABLED
+        value: "true"
+      - key: TARGET_LOCATIONS
+        value: temuco
+      - key: ALLOWED_GROUPS
+        value: "cupos disponibles regiones, zona temuco, valdivia temu, prueba bot"
+      - key: HF_DATASET_REPO
+        value: z6d/cupos-bot-session
+      - key: HF_TOKEN
+        sync: false

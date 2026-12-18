@@ -1,0 +1,21 @@
+{
+  "name": "whatsapp-cupos-bot",
+  "version": "1.0.0",
+  "description": "Bot automático para detectar cupos de trabajo en Temuco en grupos de WhatsApp y responder en privado citando el mensaje.",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test tests/*.test.js",
+    "check": "node src/check-sample.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.2.4",
+    "dotenv": "^16.4.7",
+    "pino": "^9.6.0",
+    "qrcode-terminal": "^0.12.0"
+  }
+}
